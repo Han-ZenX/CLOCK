@@ -1,0 +1,268 @@
+(footprint "LAIL-PHC2_54-2P-01-XH-L"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(locked yes)
+	(layer "F.Cu")
+	(descr "-25℃~+85℃ 1 1x2P 2 2.54mm 250V 2P 3A 5.8mm 7.1mm 7.5mm Brass PA66 Through Hole Tin UL94V-0 White XH Plugin,P=2.5mm Wire To Board Connector ROHS")
+	(tags "C54905973 CONN-TH_2P-P2.50_HC-XH-2A-G LAIL-PHC2.54-2P-01-XH-L LAILAN")
+	(property "Reference" "REF**"
+		(at 0.049999 -4.5 180)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "acb82d36-d7a5-4143-b41e-f3a1eeb9f642")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "LAIL-PHC2_54-2P-01-XH-L"
+		(at 0 3.4 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "18959e12-1487-4cec-9c74-de4379ccd970")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://atta.szlcsc.com/upload/public/pdf/source/20230105/4FFD2EFD3DA44AA828171A44400F3EDE.pdf"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cfabcde7-62fa-47f7-a8b2-99b308be524a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "-25℃~+85℃ 1 1x2P 2 2.54mm 250V 2P 3A 5.8mm 7.1mm 7.5mm Brass PA66 Through Hole Tin UL94V-0 White XH Plugin,P=2.5mm Wire To Board Connector ROHS"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ffc76769-8681-4d5d-951d-cd82bd6e330b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC" "C54905973"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fd67989b-61f1-490a-bed1-47ecc9fe5477")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(sheetname "/POWER/")
+	(sheetfile "POWER.kicad_sch")
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -3.75 -3.5)
+		(end -3.75 2.4)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "262c5543-0fc2-4a5d-996a-956f896074f4")
+	)
+	(fp_line
+		(start -3.75 0.981)
+		(end -3.15 0.981)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "eb570326-c453-432e-a51a-a7cca75cf7fb")
+	)
+	(fp_line
+		(start -3.75 1.721)
+		(end -1.6 1.721)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "35bfecc4-bffa-45bc-9611-acefc07c0a99")
+	)
+	(fp_line
+		(start -3.15 -2.9)
+		(end 3.1 -2.9)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "423b1200-c855-4dfc-a114-0c8968f76484")
+	)
+	(fp_line
+		(start -3.15 0.981)
+		(end -3.15 -2.9)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0d295918-91cc-4996-90ec-fd20e19e03be")
+	)
+	(fp_line
+		(start -1.6 1.721)
+		(end -1.6 2.4)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "efef5fba-c864-42fa-9aaf-1fda66629515")
+	)
+	(fp_line
+		(start 1.65 1.709852)
+		(end 1.65 2.4)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "404df73e-efee-4024-8e84-c08e1128d2fd")
+	)
+	(fp_line
+		(start 3.1 -2.9)
+		(end 3.1 0.949999)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2b1cc358-dd04-4b28-ab7c-bfe970c9bc09")
+	)
+	(fp_line
+		(start 3.1 0.949999)
+		(end 3.75 0.95)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1a96325f-5f5e-47ee-a2f2-eb880da04199")
+	)
+	(fp_line
+		(start 3.749999 1.709852)
+		(end 1.65 1.709852)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1dad6942-edf1-4475-afaf-fd7100c7fc7d")
+	)
+	(fp_line
+		(start 3.75 -3.5)
+		(end -3.75 -3.5)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1069f185-dd24-46f9-b117-91987350bd01")
+	)
+	(fp_line
+		(start 3.75 -3.5)
+		(end 3.75 2.4)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d0a2c407-2587-41ee-9fa9-06b08892ad25")
+	)
+	(fp_line
+		(start 3.75 2.4)
+		(end -3.75 2.4)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "4447830b-91a8-44c7-a6b5-1745493f10c6")
+	)
+	(fp_poly
+		(pts
+			(xy -3.700001 1.85) (xy -1.7 1.85) (xy -1.7 2.3) (xy -3.7 2.300001)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Fab")
+		(uuid "ba137109-923e-4fa7-b0ed-75a58fefa14c")
+	)
+	(fp_poly
+		(pts
+			(xy 1.716608 1.815821) (xy 3.71663 1.815821) (xy 3.71663 2.265807) (xy 1.716608 2.265807)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Fab")
+		(uuid "21727ee0-2ca5-458a-8f9c-d670b5b57e51")
+	)
+	(fp_poly
+		(pts
+			(xy -3.6 0.85) (xy -3.3 0.85) (xy -3.3 -3.05) (xy 3.3 -3.05) (xy 3.3 0.8) (xy 3.6 0.8) (xy 3.6 -3.3)
+			(xy -3.6 -3.3)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Fab")
+		(uuid "95dc57af-0a8b-4dc0-a751-c6a09b0214e9")
+	)
+	(pad "1" thru_hole rect
+		(at -1.249999 0)
+		(size 1.524 1.5)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "759261d2-95a8-4542-801a-09fb13a84d12")
+	)
+	(pad "2" thru_hole oval
+		(at 1.249999 0)
+		(size 1.5 1.5)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "8d0e53d5-1e41-4278-8c48-689339dda8aa")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/CLOCK_CORE.3dshapes/LAIL-PHC2_54-2P-01-XH-L.wrl"
+		(offset
+			(xyz 0 0.55 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

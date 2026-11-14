@@ -1016,12 +1016,6 @@
 		(uuid "44762554-f11c-4e5d-88be-702837fbe3c3")
 	)
 	(junction
-		(at 106.68 177.8)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4bcee4de-8eab-4752-bf38-7f8e0cab1eed")
-	)
-	(junction
 		(at 71.12 68.58)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1092,6 +1086,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e4b1bac1-d643-4350-9728-52a9c6da37c9")
+	)
+	(junction
+		(at 106.68 177.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "edca736b-090f-47ff-90af-af395df53cf4")
 	)
 	(junction
 		(at 234.95 34.29)
@@ -1221,16 +1221,6 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 175.26) (xy 106.68 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "469ec9ff-0951-45a8-a69e-4766d30a7d2a")
-	)
-	(wire
-		(pts
 			(xy 95.25 33.02) (xy 107.95 33.02)
 		)
 		(stroke
@@ -1268,6 +1258,16 @@
 			(type default)
 		)
 		(uuid "523d54cf-1b38-4ed5-b6b3-315a3d9c3d51")
+	)
+	(wire
+		(pts
+			(xy 106.68 166.37) (xy 106.68 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61380250-94a2-407a-b08b-ca57fdf320ab")
 	)
 	(wire
 		(pts
@@ -1438,6 +1438,16 @@
 			(type default)
 		)
 		(uuid "aa543a44-4839-4411-a511-f32c3bc94196")
+	)
+	(wire
+		(pts
+			(xy 106.68 175.26) (xy 106.68 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b855aa1b-65f7-4209-9cc3-b62b85c8f04d")
 	)
 	(wire
 		(pts
@@ -2353,131 +2363,6 @@
 			(project "CLOCK_CORE_v2.0"
 				(path "/a25f2a35-4889-4be5-9b80-12803bbbfe96/8425eddb-ddb8-4331-8a41-5d3766f56cff"
 					(reference "RF5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "CLOCK_CORE:Conn_Coaxial")
-		(at 106.68 170.18 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0f3a92db-785b-4690-8ecd-d4bf990be1a2")
-		(property "Reference" "J1"
-			(at 108.458 164.338 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Conn_Coaxial"
-			(at 114.046 167.386 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "CLOCK_CORE:SMA_Amphenol_132134-11_Vertical"
-			(at 106.68 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/C5867725.pdf"
-			(at 106.68 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "SMA jack; 50 ohm; vertical through-hole PCB mount; extended legs; 18GHz"
-			(at 106.68 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C5867725"
-			(at 106.68 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Amphenol RF"
-			(at 106.68 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer Part" "132134-11"
-			(at 106.68 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC URL" "https://www.lcsc.com/de/product-detail/coaxial-connectors-rf_amphenol-icc-132134-11_C5867725.html"
-			(at 106.68 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "883858d9-d6de-41ef-8d95-9f23295ce66b")
-		)
-		(pin "2"
-			(uuid "4638575b-6f7a-4700-ba49-81559e9fb3c3")
-		)
-		(instances
-			(project "CLOCK_CORE_v2.0"
-				(path "/a25f2a35-4889-4be5-9b80-12803bbbfe96/8425eddb-ddb8-4331-8a41-5d3766f56cff"
-					(reference "J1")
 					(unit 1)
 				)
 			)
@@ -3408,6 +3293,131 @@
 			(project "CLOCK_CORE_v2.0"
 				(path "/a25f2a35-4889-4be5-9b80-12803bbbfe96/8425eddb-ddb8-4331-8a41-5d3766f56cff"
 					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "CLOCK_CORE:R")
+		(at 106.68 171.45 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2a4b8640-c47b-4dd8-8fb2-5bd67828a455")
+		(property "Reference" "R61"
+			(at 104.14 173.736 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0"
+			(at 109.474 172.212 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "CLOCK_CORE:R_0402_1005Metric"
+			(at 104.902 171.45 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C17168.pdf"
+			(at 106.68 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "0 ohm; +/-1%; 62.5mW; 0402"
+			(at 106.68 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 106.68 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 106.68 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" "0402WGF0000TCE"
+			(at 106.68 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC URL" "https://www.lcsc.com/product-detail/C17168.html"
+			(at 106.68 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "3a54caa2-d6db-4c85-903f-5267752a6faf")
+		)
+		(pin "1"
+			(uuid "5502c87a-6e0a-4a83-ace9-973d92759c59")
+		)
+		(instances
+			(project "CLOCK_CORE_v2.0"
+				(path "/a25f2a35-4889-4be5-9b80-12803bbbfe96/8425eddb-ddb8-4331-8a41-5d3766f56cff"
+					(reference "R61")
 					(unit 1)
 				)
 			)
@@ -7654,6 +7664,131 @@
 		)
 	)
 	(symbol
+		(lib_id "CLOCK_CORE:Conn_Coaxial")
+		(at 106.68 161.29 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bc4fd33e-1c10-47ec-9ac1-0f4f824313cc")
+		(property "Reference" "J1"
+			(at 106.68 154.178 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Conn_Coaxial"
+			(at 112.268 157.226 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "CLOCK_CORE:SMA_Amphenol_132134-11_Vertical"
+			(at 106.68 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/C5867725.pdf"
+			(at 106.68 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMA jack; 50 ohm; vertical through-hole PCB mount; extended legs; 18GHz"
+			(at 106.68 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5867725"
+			(at 106.68 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Amphenol RF"
+			(at 106.68 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer Part" "132134-11"
+			(at 106.68 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC URL" "https://www.lcsc.com/de/product-detail/coaxial-connectors-rf_amphenol-icc-132134-11_C5867725.html"
+			(at 106.68 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "163b6957-3761-49ab-9f06-dd8ca2633350")
+		)
+		(pin "2"
+			(uuid "ca2e3cfd-e3ce-49d5-b857-c0dedfe62ce3")
+		)
+		(instances
+			(project "CLOCK_CORE_v2.0"
+				(path "/a25f2a35-4889-4be5-9b80-12803bbbfe96/8425eddb-ddb8-4331-8a41-5d3766f56cff"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "CLOCK_CORE:KH-IPEX-K501-29")
 		(at 50.8 107.95 270)
 		(unit 1)
@@ -8732,7 +8867,7 @@
 	)
 	(symbol
 		(lib_id "CLOCK_CORE:GND")
-		(at 111.76 170.18 90)
+		(at 111.76 161.29 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8743,7 +8878,7 @@
 		(fields_autoplaced yes)
 		(uuid "defaacc7-6a68-4f8b-b5bd-34d08a7dc52a")
 		(property "Reference" "#PWR094"
-			(at 118.11 170.18 0)
+			(at 118.11 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8754,7 +8889,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 116.84 170.18 0)
+			(at 116.84 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8765,7 +8900,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 111.76 170.18 0)
+			(at 111.76 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8776,7 +8911,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 111.76 170.18 0)
+			(at 111.76 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8787,7 +8922,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 111.76 170.18 0)
+			(at 111.76 161.29 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

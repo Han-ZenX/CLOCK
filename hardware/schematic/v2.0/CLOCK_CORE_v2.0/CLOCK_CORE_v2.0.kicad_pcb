@@ -27149,6 +27149,45 @@
 			(justify left bottom)
 		)
 	)
+	(gr_text "SCL"
+		(locked yes)
+		(at 174 73.34 0)
+		(layer "F.SilkS" knockout)
+		(uuid "aaa7b751-24d4-4f91-a485-50461bdd3ba1")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.2)
+				(bold yes)
+			)
+		)
+	)
+	(gr_text "SDA"
+		(locked yes)
+		(at 174 76 0)
+		(layer "F.SilkS" knockout)
+		(uuid "83b5b9bf-7c7b-44ef-81ba-d20424f2845e")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.2)
+				(bold yes)
+			)
+		)
+	)
+	(gr_text "GND"
+		(locked yes)
+		(at 174 78.5 0)
+		(layer "F.SilkS" knockout)
+		(uuid "c2e95503-09a4-4161-8cc2-1c10effc660f")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.2)
+				(bold yes)
+			)
+		)
+	)
 	(gr_text "I2C"
 		(locked yes)
 		(at 178.15 70.8 0)

@@ -26969,6 +26969,7 @@
 		)
 	)
 	(gr_text "SCL"
+		(locked yes)
 		(at 174 73.28 0)
 		(layer "F.SilkS" knockout)
 		(uuid "2879baac-d651-4690-8859-dabb2e7837a8")
@@ -26981,6 +26982,7 @@
 		)
 	)
 	(gr_text "SDA"
+		(locked yes)
 		(at 174 76.01 0)
 		(layer "F.SilkS" knockout)
 		(uuid "e1e3a2e3-9fc7-4e45-88c9-d04a4bf8bff4")
@@ -26993,6 +26995,7 @@
 		)
 	)
 	(gr_text "GND"
+		(locked yes)
 		(at 174 78.58 0)
 		(layer "F.SilkS" knockout)
 		(uuid "e5ae5621-9fb6-4a24-9b3c-d5160bfbf657")

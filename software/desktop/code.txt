@@ -1,0 +1,1340 @@
+void LMK5X_SET_XO_12_8MHZ_TO_NONE_NONE_LVDS_312_5_MHZ_NONE_EVM_10_MHZ_RES()
+{
+	uint8_t data;
+	data = 0x00;
+	for(uint16_t i=0;i<=352;i++)
+	{
+		if(i==0)
+		{
+			data = 0x10;
+		}
+		else if(i==1)
+		{
+			data = 0x0B;
+		}
+		else if(i==2)
+		{
+			data = 0x35;
+		}
+		else if(i==3)
+		{
+			data = 0x32;
+		}
+		else if(i==4)
+		{
+			data = 0x04;
+		}
+		else if(i==5)
+		{
+			data = 0x0E;
+		}
+		else if(i==6)
+		{
+			data = 0x17;
+		}
+		else if(i==7)
+		{
+			data = 0x8E;
+		}
+		else if(i==8)
+		{
+			data = 0x02;
+		}
+		else if(i==9 ||i==31 || i==33 || i==34 || i==148 || i==163 || i==166 || i==168 || i==169 || i==170 || i==171 || i==172 || i==173 || i==174 || i==175 || i==176 || i==177 || i==179 || i==245 || i==246 || i==247 || i==248)
+		{
+			continue;
+		}
+		else if(i==10)
+		{
+			data = 0xC8;
+		}
+		else if(i==11)
+		{
+			data = 0x00;
+		}
+		else if(i==12)
+		{
+			data = 0x1B;
+		}
+		else if(i==13)
+		{
+			data = 0x08;
+		}
+		else if(i==14)
+		{
+			data = 0x00;
+		}
+		else if(i==15)
+		{
+			data = 0x00;
+		}
+		else if(i==16)
+		{
+			data = 0x00;
+		}
+		else if(i==17)
+		{
+			data = 0x1D;
+		}
+		else if(i==18)
+		{
+			data = 0xFF;
+		}
+		else if(i==19)
+		{
+			data = 0x08;
+		}
+		else if(i==20)
+		{
+			data = 0x20;
+		}
+		else if(i==21)
+		{
+			data = 0x01;
+		}
+		else if(i==22)
+		{
+			data = 0x00;
+		}
+		else if(i==23)
+		{
+			data = 0x55;
+		}
+		else if(i==24)
+		{
+			data = 0x55;
+		}
+		else if(i==25)
+		{
+			data = 0x00;
+		}
+		else if(i==26)
+		{
+			data = 0x00;
+		}
+		else if(i==27)
+		{
+			data = 0x00;
+		}
+		else if(i==28)
+		{
+			data = 0x01;
+		}
+		else if(i==29)
+		{
+			data = 0x13;
+		}
+		else if(i==30)
+		{
+			data = 0x40;
+		}
+		else if(i==32)
+		{
+			data = 0x44;
+		}
+		else if(i==35)
+		{
+			data = 0x00;
+		}
+		else if(i==36)
+		{
+			data = 0x03;
+		}
+		else if(i==37)
+		{
+			data = 0x00;
+		}
+		else if(i==38)
+		{
+			data = 0x00;
+		}
+		else if(i==39)
+		{
+			data = 0x02;
+		}
+		else if(i==40)
+		{
+			data = 0x03;
+		}
+		else if(i==41)
+		{
+			data = 0x00;
+		}
+		else if(i==42)
+		{
+			data = 0x01;
+		}
+		else if(i==43)
+		{
+			data = 0xC2;
+		}
+		else if(i==44)
+		{
+			data = 0x00;
+		}
+		else if(i==45)
+		{
+			data = 0x03;
+		}
+		else if(i==46)
+		{
+			data = 0x11;
+		}
+		else if(i==47)
+		{
+			data = 0x07;
+		}
+		else if(i==48)
+		{
+			data = 0x50;
+		}
+		else if(i==49)
+		{
+			data = 0x4A;
+		}
+		else if(i==50)
+		{
+			data = 0x00;
+		}
+		else if(i==51)
+		{
+			data = 0x18;
+		}
+		else if(i==52)
+		{
+			data = 0x00;
+		}
+		else if(i==53)
+		{
+			data = 0x0F;
+		}
+		else if(i==54)
+		{
+			data = 0x00;
+		}
+		else if(i==55)
+		{
+			data = 0x18;
+		}
+		else if(i==56)
+		{
+			data = 0x0F;
+		}
+		else if(i==57)
+		{
+			data = 0x18;
+		}
+		else if(i==58)
+		{
+			data = 0x0F;
+		}
+		else if(i==59)
+		{
+			data = 0x10;
+		}
+		else if(i==60)
+		{
+			data = 0x07;
+		}
+		else if(i==61)
+		{
+			data = 0x00;
+		}
+		else if(i==62)
+		{
+			data = 0x63;
+		}
+		else if(i==63)
+		{
+			data = 0x18;
+		}
+		else if(i==64)
+		{
+			data = 0x00;
+		}
+		else if(i==65)
+		{
+			data = 0x00;
+		}
+		else if(i==66)
+		{
+			data = 0x00;
+		}
+		else if(i==67)
+		{
+			data = 0x18;
+		}
+		else if(i==68)
+		{
+			data = 0x08;
+		}
+		else if(i==69)
+		{
+			data = 0x00;
+		}
+		else if(i==70)
+		{
+			data = 0x00;
+		}
+		else if(i==71)
+		{
+			data = 0x00;
+		}
+		else if(i==72)
+		{
+			data = 0x33;
+		}
+		else if(i==73)
+		{
+			data = 0x00;
+		}
+		else if(i==74)
+		{
+			data = 0x00;
+		}
+		else if(i==75)
+		{
+			data = 0x00;
+		}
+		else if(i==76)
+		{
+			data = 0x00;
+		}
+		else if(i==77)
+		{
+			data = 0x0F;
+		}
+		else if(i==78)
+		{
+			data = 0x00;
+		}
+		else if(i==79)
+		{
+			data = 0x11;
+		}
+		else if(i==80)
+		{
+			data = 0x80;
+		}
+		else if(i==81)
+		{
+			data = 0x0A;
+		}
+		else if(i==82)
+		{
+			data = 0x00;
+		}
+		else if(i==83)
+		{
+			data = 0x03;
+		}
+		else if(i==84)
+		{
+			data = 0xC0;
+		}
+		else if(i==85)
+		{
+			data = 0x00;
+		}
+		else if(i==86)
+		{
+			data = 0x00;
+		}
+		else if(i==87)
+		{
+			data = 0x1E;
+		}
+		else if(i==88)
+		{
+			data = 0x84;
+		}
+		else if(i==89)
+		{
+			data = 0x80;
+		}
+		else if(i==90)
+		{
+			data = 0x00;
+		}
+		else if(i==91)
+		{
+			data = 0x14;
+		}
+		else if(i==92)
+		{
+			data = 0x00;
+		}
+		else if(i==93)
+		{
+			data = 0x03;
+		}
+		else if(i==94)
+		{
+			data = 0xC0;
+		}
+		else if(i==95)
+		{
+			data = 0x00;
+		}
+		else if(i==96)
+		{
+			data = 0x00;
+		}
+		else if(i==97)
+		{
+			data = 0x1E;
+		}
+		else if(i==98)
+		{
+			data = 0x84;
+		}
+		else if(i==99)
+		{
+			data = 0x80;
+		}
+		else if(i==100)
+		{
+			data = 0x29;
+		}
+		else if(i==101)
+		{
+			data = 0x01;
+		}
+		else if(i==102)
+		{
+			data = 0x22;
+		}
+		else if(i==103)
+		{
+			data = 0x0F;
+		}
+		else if(i==104)
+		{
+			data = 0x1F;
+		}
+		else if(i==105)
+		{
+			data = 0x05;
+		}
+		else if(i==106)
+		{
+			data = 0x00;
+		}
+		else if(i==107)
+		{
+			data = 0x64;
+		}
+		else if(i==108)
+		{
+			data = 0x00;
+		}
+		else if(i==109)
+		{
+			data = 0xC3;
+		}
+		else if(i==110)
+		{
+			data = 0x50;
+		}
+		else if(i==111)
+		{
+			data = 0x00;
+		}
+		else if(i==112)
+		{
+			data = 0x00;
+		}
+		else if(i==113)
+		{
+			data = 0x00;
+		}
+		else if(i==114)
+		{
+			data = 0x00;
+		}
+		else if(i==115)
+		{
+			data = 0x03;
+		}
+		else if(i==116)
+		{
+			data = 0x01;
+		}
+		else if(i==117)
+		{
+			data = 0x00;
+		}
+		else if(i==118)
+		{
+			data = 0x00;
+		}
+		else if(i==119)
+		{
+			data = 0x00;
+		}
+		else if(i==120)
+		{
+			data = 0x00;
+		}
+		else if(i==121)
+		{
+			data = 0x00;
+		}
+		else if(i==122)
+		{
+			data = 0x00;
+		}
+		else if(i==123)
+		{
+			data = 0x28;
+		}
+		else if(i==124)
+		{
+			data = 0x00;
+		}
+		else if(i==125)
+		{
+			data = 0x11;
+		}
+		else if(i==126)
+		{
+			data = 0x79;
+		}
+		else if(i==127)
+		{
+			data = 0x7A;
+		}
+		else if(i==128)
+		{
+			data = 0x00;
+		}
+		else if(i==129)
+		{
+			data = 0x01;
+		}
+		else if(i==130)
+		{
+			data = 0x00;
+		}
+		else if(i==131)
+		{
+			data = 0x01;
+		}
+		else if(i==132)
+		{
+			data = 0x01;
+		}
+		else if(i==133)
+		{
+			data = 0x77;
+		}
+		else if(i==134)
+		{
+			data = 0x00;
+		}
+		else if(i==135)
+		{
+			data = 0x2B;
+		}
+		else if(i==136)
+		{
+			data = 0x00;
+		}
+		else if(i==137)
+		{
+			data = 0x28;
+		}
+		else if(i==138)
+		{
+			data = 0xE5;
+		}
+		else if(i==139)
+		{
+			data = 0x03;
+		}
+		else if(i==140)
+		{
+			data = 0x02;
+		}
+		else if(i==141)
+		{
+			data = 0x00;
+		}
+		else if(i==142)
+		{
+			data = 0x01;
+		}
+		else if(i==143)
+		{
+			data = 0x01;
+		}
+		else if(i==144)
+		{
+			data = 0x77;
+		}
+		else if(i==145)
+		{
+			data = 0x01;
+		}
+		else if(i==146)
+		{
+			data = 0x89;
+		}
+		else if(i==147)
+		{
+			data = 0x20;
+		}
+		else if(i==149)
+		{
+			data = 0x0D;
+		}
+		else if(i==150)
+		{
+			data = 0x00;
+		}
+		else if(i==151)
+		{
+			data = 0x01;
+		}
+		else if(i==152)
+		{
+			data = 0x0D;
+		}
+		else if(i==153)
+		{
+			data = 0x29;
+		}
+		else if(i==154)
+		{
+			data = 0x24;
+		}
+		else if(i==155)
+		{
+			data = 0x32;
+		}
+		else if(i==156)
+		{
+			data = 0x01;
+		}
+		else if(i==157)
+		{
+			data = 0x00;
+		}
+		else if(i==158)
+		{
+			data = 0x00;
+		}
+		else if(i==159)
+		{
+			data = 0x00;
+		}
+		else if(i==160)
+		{
+			data = 0xFC;
+		}
+		else if(i==161)
+		{
+			data = 0x32;
+		}
+		else if(i==162)
+		{
+			data = 0x00;
+		}
+		else if(i==164)
+		{
+			data = 0x00;
+		}
+		else if(i==165)
+		{
+			data = 0x00;
+		}
+		else if(i==167)
+		{
+			data = 0x01;
+		}
+		else if(i==178)
+		{
+			data = 0x00;
+		}
+		else if(i==180)
+		{
+			data = 0x00;
+		}
+		else if(i==181)
+		{
+			data = 0x00;
+		}
+		else if(i==182)
+		{
+			data = 0x00;
+		}
+		else if(i==183)
+		{
+			data = 0x00;
+		}
+		else if(i==184)
+		{
+			data = 0x00;
+		}
+		else if(i==185)
+		{
+			data = 0x05;
+		}
+		else if(i==186)
+		{
+			data = 0x09;
+		}
+		else if(i==187)
+		{
+			data = 0x00;
+		}
+		else if(i==188)
+		{
+			data = 0x00;
+		}
+		else if(i==189)
+		{
+			data = 0x01;
+		}
+		else if(i==190)
+		{
+			data = 0x31;
+		}
+		else if(i==191)
+		{
+			data = 0x00;
+		}
+		else if(i==192)
+		{
+			data = 0x50;
+		}
+		else if(i==193)
+		{
+			data = 0x2F;
+		}
+		else if(i==194)
+		{
+			data = 0x2B;
+		}
+		else if(i==195)
+		{
+			data = 0x00;
+		}
+		else if(i==196)
+		{
+			data = 0x00;
+		}
+		else if(i==197)
+		{
+			data = 0x42;
+		}
+		else if(i==198)
+		{
+			data = 0x00;
+		}
+		else if(i==199)
+		{
+			data = 0x00;
+		}
+		else if(i==200)
+		{
+			data = 0x1D;
+		}
+		else if(i==201)
+		{
+			data = 0x00;
+		}
+		else if(i==202)
+		{
+			data = 0x00;
+		}
+		else if(i==203)
+		{
+			data = 0x00;
+		}
+		else if(i==204)
+		{
+			data = 0x3A;
+		}
+		else if(i==205)
+		{
+			data = 0x00;
+		}
+		else if(i==206)
+		{
+			data = 0x00;
+		}
+		else if(i==207)
+		{
+			data = 0x15;
+		}
+		else if(i==208)
+		{
+			data = 0x00;
+		}
+		else if(i==209)
+		{
+			data = 0x14;
+		}
+		else if(i==210)
+		{
+			data = 0x00;
+		}
+		else if(i==211)
+		{
+			data = 0x16;
+		}
+		else if(i==212)
+		{
+			data = 0x00;
+		}
+		else if(i==213)
+		{
+			data = 0x14;
+		}
+		else if(i==214)
+		{
+			data = 0x00;
+		}
+		else if(i==215)
+		{
+			data = 0x16;
+		}
+		else if(i==216)
+		{
+			data = 0x0F;
+		}
+		else if(i==217)
+		{
+			data = 0x00;
+		}
+		else if(i==218)
+		{
+			data = 0x00;
+		}
+		else if(i==219)
+		{
+			data = 0x26;
+		}
+		else if(i==220)
+		{
+			data = 0x26;
+		}
+		else if(i==221)
+		{
+			data = 0x00;
+		}
+		else if(i==222)
+		{
+			data = 0x03;
+		}
+		else if(i==223)
+		{
+			data = 0x0D;
+		}
+		else if(i==224)
+		{
+			data = 0x48;
+		}
+		else if(i==225)
+		{
+			data = 0x00;
+		}
+		else if(i==226)
+		{
+			data = 0x00;
+		}
+		else if(i==227)
+		{
+			data = 0x19;
+		}
+		else if(i==228)
+		{
+			data = 0x6E;
+		}
+		else if(i==229)
+		{
+			data = 0x00;
+		}
+		else if(i==230)
+		{
+			data = 0x03;
+		}
+		else if(i==231)
+		{
+			data = 0x0D;
+		}
+		else if(i==232)
+		{
+			data = 0x47;
+		}
+		else if(i==233)
+		{
+			data = 0x0A;
+		}
+		else if(i==234)
+		{
+			data = 0x0A;
+		}
+		else if(i==235)
+		{
+			data = 0x00;
+		}
+		else if(i==236)
+		{
+			data = 0xC3;
+		}
+		else if(i==237)
+		{
+			data = 0x50;
+		}
+		else if(i==238)
+		{
+			data = 0x00;
+		}
+		else if(i==239)
+		{
+			data = 0x00;
+		}
+		else if(i==240)
+		{
+			data = 0xC3;
+		}
+		else if(i==241)
+		{
+			data = 0x50;
+		}
+		else if(i==242)
+		{
+			data = 0x00;
+		}
+		else if(i==243)
+		{
+			data = 0x00;
+		}
+		else if(i==244)
+		{
+			data = 0x00;
+		}
+		else if(i==249)
+		{
+			data = 0x21;
+		}
+		else if(i==250)
+		{
+			data = 0x00;
+		}
+		else if(i==251)
+		{
+			data = 0x02;
+		}
+		else if(i==252)
+		{
+			data = 0x2D;
+		}
+		else if(i==253)
+		{
+			data = 0x00;
+		}
+		else if(i==254)
+		{
+			data = 0x00;
+		}
+		else if(i==255)
+		{
+			data = 0x00;
+		}
+		else if(i==256)
+		{
+			data = 0x00;
+		}
+		else if(i==257)
+		{
+			data = 0x02;
+		}
+		else if(i==258)
+		{
+			data = 0x00;
+		}
+		else if(i==259)
+		{
+			data = 0x05;
+		}
+		else if(i==260)
+		{
+			data = 0x02;
+		}
+		else if(i==261)
+		{
+			data = 0x80;
+		}
+		else if(i==262)
+		{
+			data = 0x00;
+		}
+		else if(i==263)
+		{
+			data = 0x00;
+		}
+		else if(i==264)
+		{
+			data = 0x00;
+		}
+		else if(i==265)
+		{
+			data = 0x03;
+		}
+		else if(i==266)
+		{
+			data = 0xE8;
+		}
+		else if(i==267)
+		{
+			data = 0xA0;
+		}
+		else if(i==268)
+		{
+			data = 0x0C;
+		}
+		else if(i==269)
+		{
+			data = 0x01;
+		}
+		else if(i==270)
+		{
+			data = 0x02;
+		}
+		else if(i==271)
+		{
+			data = 0xB5;
+		}
+		else if(i==272)
+		{
+			data = 0x00;
+		}
+		else if(i==273)
+		{
+			data = 0x00;
+		}
+		else if(i==274)
+		{
+			data = 0x00;
+		}
+		else if(i==275)
+		{
+			data = 0x0E;
+		}
+		else if(i==276)
+		{
+			data = 0x0C;
+		}
+		else if(i==277)
+		{
+			data = 0x0E;
+		}
+		else if(i==278)
+		{
+			data = 0x09;
+		}
+		else if(i==279)
+		{
+			data = 0x08;
+		}
+		else if(i==280)
+		{
+			data = 0x09;
+		}
+		else if(i==281)
+		{
+			data = 0x07;
+		}
+		else if(i==282)
+		{
+			data = 0x0C;
+		}
+		else if(i==283)
+		{
+			data = 0x07;
+		}
+		else if(i==284)
+		{
+			data = 0x1E;
+		}
+		else if(i==285)
+		{
+			data = 0x1E;
+		}
+		else if(i==286)
+		{
+			data = 0x02;
+		}
+		else if(i==287)
+		{
+			data = 0xB0;
+		}
+		else if(i==288)
+		{
+			data = 0x03;
+		}
+		else if(i==289)
+		{
+			data = 0xEC;
+		}
+		else if(i==290)
+		{
+			data = 0x03;
+		}
+		else if(i==291)
+		{
+			data = 0x0A;
+		}
+		else if(i==292)
+		{
+			data = 0x09;
+		}
+		else if(i==293)
+		{
+			data = 0x01;
+		}
+		else if(i==294)
+		{
+			data = 0x00;
+		}
+		else if(i==295)
+		{
+			data = 0x2C;
+		}
+		else if(i==296)
+		{
+			data = 0x04;
+		}
+		else if(i==297)
+		{
+			data = 0x08;
+		}
+		else if(i==298)
+		{
+			data = 0x04;
+		}
+		else if(i==299)
+		{
+			data = 0x01;
+		}
+		else if(i==300)
+		{
+			data = 0x00;
+		}
+		else if(i==301)
+		{
+			data = 0x1C;
+		}
+		else if(i==302)
+		{
+			data = 0x21;
+		}
+		else if(i==303)
+		{
+			data = 0x01;
+		}
+		else if(i==304)
+		{
+			data = 0x01;
+		}
+		else if(i==305)
+		{
+			data = 0x00;
+		}
+		else if(i==306)
+		{
+			data = 0x00;
+		}
+		else if(i==307)
+		{
+			data = 0x00;
+		}
+		else if(i==308)
+		{
+			data = 0x53;
+		}
+		else if(i==309)
+		{
+			data = 0x55;
+		}
+		else if(i==310)
+		{
+			data = 0x55;
+		}
+		else if(i==311)
+		{
+			data = 0x55;
+		}
+		else if(i==312)
+		{
+			data = 0x55;
+		}
+		else if(i==313)
+		{
+			data = 0x55;
+		}
+		else if(i==314)
+		{
+			data = 0xFF;
+		}
+		else if(i==315)
+		{
+			data = 0xFF;
+		}
+		else if(i==316)
+		{
+			data = 0xFF;
+		}
+		else if(i==317)
+		{
+			data = 0xFF;
+		}
+		else if(i==318)
+		{
+			data = 0xFF;
+		}
+		else if(i==319)
+		{
+			data = 0x03;
+		}
+		else if(i==320)
+		{
+			data = 0x00;
+		}
+		else if(i==321)
+		{
+			data = 0x0A;
+		}
+		else if(i==322)
+		{
+			data = 0x00;
+		}
+		else if(i==323)
+		{
+			data = 0x07;
+		}
+		else if(i==324)
+		{
+			data = 0x53;
+		}
+		else if(i==325)
+		{
+			data = 0x00;
+		}
+		else if(i==326)
+		{
+			data = 0x00;
+		}
+		else if(i==327)
+		{
+			data = 0x98;
+		}
+		else if(i==328)
+		{
+			data = 0x96;
+		}
+		else if(i==329)
+		{
+			data = 0x80;
+		}
+		else if(i==330)
+		{
+			data = 0x00;
+		}
+		else if(i==331)
+		{
+			data = 0x64;
+		}
+		else if(i==332)
+		{
+			data = 0x00;
+		}
+		else if(i==333)
+		{
+			data = 0x00;
+		}
+		else if(i==334)
+		{
+			data = 0x3D;
+		}
+		else if(i==335)
+		{
+			data = 0x09;
+		}
+		else if(i==336)
+		{
+			data = 0x00;
+		}
+		else if(i==337)
+		{
+			data = 0x98;
+		}
+		else if(i==338)
+		{
+			data = 0x96;
+		}
+		else if(i==339)
+		{
+			data = 0x00;
+		}
+		else if(i==340)
+		{
+			data = 0x00;
+		}
+		else if(i==341)
+		{
+			data = 0x00;
+		}
+		else if(i==342)
+		{
+			data = 0x00;
+		}
+		else if(i==343)
+		{
+			data = 0x00;
+		}
+		else if(i==344)
+		{
+			data = 0x00;
+		}
+		else if(i==345)
+		{
+			data = 0x00;
+		}
+		else if(i==346)
+		{
+			data = 0x02;
+		}
+		else if(i==347)
+		{
+			data = 0x00;
+		}
+		else if(i==348)
+		{
+			data = 0x00;
+		}
+		else if(i==349)
+		{
+			data = 0x00;
+		}
+		else if(i==350)
+		{
+			data = 0x00;
+		}
+		else if(i==351)
+		{
+			data = 0x00;
+		}
+		else if(i==352)
+		{
+			data = 0x00;
+		}
+		LMK5X_Write(i,&data);
+	}
+	data = 0x28;LMK5X_Write(357,&data);
+	data = 0x00;LMK5X_Write(367,&data);
+	data = 0x0C;LMK5X_Write(411,&data);
+}

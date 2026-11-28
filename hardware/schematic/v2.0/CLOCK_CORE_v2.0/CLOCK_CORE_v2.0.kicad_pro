@@ -667,7 +667,7 @@
     "last_paths": {
       "idf": "",
       "netlist": "",
-      "plot": "",
+      "plot": "../../../gerber/CLOCK_CORE_v2.0_Gerber/",
       "specctra_dsn": "",
       "vrml": ""
     },

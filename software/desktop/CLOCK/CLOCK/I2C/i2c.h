@@ -84,6 +84,14 @@ public:
     //Report 逐项返回检测结果，全部通过返回 true
     bool CheckChip(QStringList &Report);
 
+    //按手册 9.5.6.1 把当前活动寄存器配置烧进 EEPROM（最多 100 次，不可恢复）。
+    //Report 逐步返回执行情况，全部成功返回 true
+    bool ProgramEeprom(QStringList &Report);
+
+    //读取 R13（PLL/XO 状态）与 R14（DPLL 状态）并逐位解释，Report 返回每一位的含义。
+    //这些位为 1 表示对应的丢失或失锁事件，全部为 0 表示正常。读取成功返回 true
+    bool ReadStatus(QStringList &Report);
+
 private:
     H_DevicesScan DevicesScan;
     H_DevOpen DevOpen;

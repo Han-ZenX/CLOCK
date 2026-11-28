@@ -29,6 +29,8 @@ private slots:
     void OnConnect();
     void OnDisconnect();
     void OnCheckChip();
+    void OnProgramEeprom();
+    void OnReadStatus();
 
 private:
     void InitUI();
@@ -44,6 +46,8 @@ private:
     QPushButton *m_pBtnConnect;
     QPushButton *m_pBtnDisconnect;
     QPushButton *m_pBtnCheck;
+    QPushButton *m_pBtnEeprom;
+    QPushButton *m_pBtnStatus;
     QLabel *m_pLabState;
     QLabel *m_pLabDrop;
     QTextEdit *m_pEditLog;

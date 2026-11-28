@@ -61,6 +61,8 @@ void MainWindow::InitUI()
     m_pBtnConnect = new QPushButton("连接设备",pDevBox);
     m_pBtnDisconnect = new QPushButton("断开",pDevBox);
     m_pBtnCheck = new QPushButton("检测芯片",pDevBox);
+    m_pBtnEeprom = new QPushButton("烧写 EEPROM",pDevBox);
+    m_pBtnStatus = new QPushButton("读取状态",pDevBox);
 
     m_pLabState = new QLabel("未连接",pDevBox);
 
@@ -72,6 +74,8 @@ void MainWindow::InitUI()
     pDevLay->addWidget(m_pBtnConnect);
     pDevLay->addWidget(m_pBtnDisconnect);
     pDevLay->addWidget(m_pBtnCheck);
+    pDevLay->addWidget(m_pBtnEeprom);
+    pDevLay->addWidget(m_pBtnStatus);
     pDevLay->addStretch();
     pDevLay->addWidget(m_pLabState);
 
@@ -99,6 +103,8 @@ void MainWindow::InitUI()
     connect(m_pBtnConnect,SIGNAL(clicked()),this,SLOT(OnConnect()));
     connect(m_pBtnDisconnect,SIGNAL(clicked()),this,SLOT(OnDisconnect()));
     connect(m_pBtnCheck,SIGNAL(clicked()),this,SLOT(OnCheckChip()));
+    connect(m_pBtnEeprom,SIGNAL(clicked()),this,SLOT(OnProgramEeprom()));
+    connect(m_pBtnStatus,SIGNAL(clicked()),this,SLOT(OnReadStatus()));
 
     SetConnectedState(false);
 }
@@ -117,6 +123,8 @@ void MainWindow::SetConnectedState(bool bConnected)
     m_pBtnConnect->setEnabled(!bConnected);
     m_pBtnDisconnect->setEnabled(bConnected);
     m_pBtnCheck->setEnabled(bConnected);
+    m_pBtnEeprom->setEnabled(bConnected);
+    m_pBtnStatus->setEnabled(bConnected);
     m_pCmbSpeed->setEnabled(!bConnected);
     m_pEditSlaveAddr->setEnabled(!bConnected);
 
@@ -205,6 +213,72 @@ void MainWindow::OnCheckChip()
     else
     {
         Log("检测结论：存在失败项。ID 不符或总线无应答多为连线、从机地址、上拉或供电问题；也可能是芯片异常，请结合上面的失败项排查。");
+    }
+}
+
+void MainWindow::OnReadStatus()
+{
+    if(!m_bConnected)
+    {
+        Log("请先连接设备。");
+        return;
+    }
+
+    QStringList Report;
+    bool bOk = GetI2C()->ReadStatus(Report);
+
+    for(int n=0;n<Report.size();n++)
+    {
+        Log(Report[n]);
+    }
+
+    if(!bOk)
+    {
+        Log("读取状态失败，请检查连线与从机地址。");
+    }
+}
+
+void MainWindow::OnProgramEeprom()
+{
+    if(!m_bConnected)
+    {
+        Log("请先连接设备。");
+        return;
+    }
+
+    QString strMsg = "EEPROM 最多只能烧写 100 次，次数不可恢复。"
+                     "将把当前活动寄存器的配置烧进 EEPROM，下次冷启动自动加载。"
+                     "请先拖入配置文件写好寄存器，并确认芯片工作正常。确认继续？";
+
+    if(QMessageBox::warning(this,"烧写 EEPROM",strMsg,
+                            QMessageBox::Yes|QMessageBox::No,
+                            QMessageBox::No)!=QMessageBox::Yes)
+    {
+        Log("已取消烧写 EEPROM。");
+        return;
+    }
+
+    Log("开始烧写 EEPROM...");
+
+    QApplication::setOverrideCursor(Qt::WaitCursor);
+
+    QStringList Report;
+    bool bOk = GetI2C()->ProgramEeprom(Report);
+
+    QApplication::restoreOverrideCursor();
+
+    for(int n=0;n<Report.size();n++)
+    {
+        Log("  " + Report[n]);
+    }
+
+    if(bOk)
+    {
+        Log("EEPROM 烧写完成。请给板子断电再上电，用【检测芯片】确认冷启动后配置仍在。");
+    }
+    else
+    {
+        Log("EEPROM 烧写未成功，请查看上面的失败项。注意冷启动要从 EEPROM 加载，HW_SW_CTRL 须接 0（EEPROM + I2C 模式）。");
     }
 }
 

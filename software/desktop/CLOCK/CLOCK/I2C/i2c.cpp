@@ -294,7 +294,7 @@ bool I2C::ProgramConfig(const QVector<stRegItem> &VecReg, int &nWritten, QString
 
     //回读比对。R12 的 bit7 已清零，与写入前一致，此处直接按 nReset 比较
     //只读、状态、中断标志与数据端口寄存器，回读值本来就不等于写入值，不参与比对
-    static const uint16_t SkipAddr[] = {3,4,5,6,7,14,19,20,72,123,125,126,127,155,161,162,167};
+    static const uint16_t SkipAddr[] = {3,4,5,6,7,13,14,19,20,72,123,125,126,127,155,161,162,167};
 
     for(int n=0;n<VecWritten.size();n++)
     {
@@ -427,4 +427,140 @@ bool I2C::CheckChip(QStringList &Report)
         bAllOk = false;
 
     return bAllOk;
+}
+
+bool I2C::ReadStatus(QStringList &Report)
+{
+    Report.clear();
+
+    if(!m_pHandle)
+    {
+        Report << "设备未连接";
+        return false;
+    }
+
+    uint8_t nR13 = 0;
+    uint8_t nR14 = 0;
+
+    if(!ReadReg(13,nR13) || !ReadReg(14,nR14))
+    {
+        Report << "[失败] 读取 R13 或 R14 失败，总线无应答";
+        return false;
+    }
+
+    Report << QString("R13 = 0x%1，R14 = 0x%2")
+              .arg(nR13,2,16,QChar('0')).toUpper()
+              .arg(nR14,2,16,QChar('0')).toUpper();
+
+    //R13：bit4、bit3、bit2、bit0 有效，1 表示异常
+    static const struct { uint8_t m_nBit; const char *m_szName; } Reg13[] = {
+        {4,"LOS_FDET_XO  XO 频率检测丢失"},
+        {3,"LOL_PLL2     APLL2 未锁定"},
+        {2,"LOL_PLL1     APLL1 未锁定"},
+        {0,"LOS_XO       XO 源丢失"}
+    };
+
+    //R14：DPLL 状态，1 表示对应事件发生
+    static const struct { uint8_t m_nBit; const char *m_szName; } Reg14[] = {
+        {7,"LOPL_DPLL    DPLL 相位失锁"},
+        {6,"LOFL_DPLL    DPLL 频率失锁"},
+        {5,"HIST         调谐字历史更新"},
+        {4,"HLDOVR       DPLL 保持状态"},
+        {3,"REFSWITCH    参考切换"},
+        {2,"LOR_MISSCLK  有效参考丢时钟"},
+        {1,"LOR_FREQ     有效参考频率丢失"},
+        {0,"LOR_AMP      有效参考幅度丢失"}
+    };
+
+    int nAbnormal = 0;
+
+    for(size_t n=0;n<sizeof(Reg13)/sizeof(Reg13[0]);n++)
+    {
+        bool bSet = (nR13 >> Reg13[n].m_nBit) & 0x01;
+        Report << QString("  R13[%1] %2 = %3").arg(Reg13[n].m_nBit).arg(QString::fromUtf8(Reg13[n].m_szName)).arg(bSet ? 1 : 0);
+        if(bSet)
+            nAbnormal++;
+    }
+
+    for(size_t n=0;n<sizeof(Reg14)/sizeof(Reg14[0]);n++)
+    {
+        bool bSet = (nR14 >> Reg14[n].m_nBit) & 0x01;
+        Report << QString("  R14[%1] %2 = %3").arg(Reg14[n].m_nBit).arg(QString::fromUtf8(Reg14[n].m_szName)).arg(bSet ? 1 : 0);
+        if(bSet)
+            nAbnormal++;
+    }
+
+    Report << QString("共 %1 个状态位置 1").arg(nAbnormal);
+
+    return true;
+}
+
+bool I2C::ProgramEeprom(QStringList &Report)
+{
+    Report.clear();
+
+    if(!m_pHandle)
+    {
+        Report << "设备未连接";
+        return false;
+    }
+
+    //步骤1：R157 写 0x40（REGCOMMIT，自清零），把当前活动寄存器提交到 SRAM
+    if(!WriteReg(REG_NVM_CTRL,0x40))
+    {
+        Report << "[失败] R157 写入 0x40（提交到 SRAM）失败";
+        return false;
+    }
+
+    Report << "[通过] 已把活动寄存器提交到 SRAM（R157=0x40）";
+
+    //步骤2：R164 写 0xEA 解锁，紧接着 R157 写 0x03 擦写。两次写入之间不能插入其他事务
+    if(!WriteReg(REG_NVM_UNLK,0xEA))
+    {
+        Report << "[失败] R164 写入 0xEA（解锁）失败";
+        return false;
+    }
+
+    if(!WriteReg(REG_NVM_CTRL,0x03))
+    {
+        Report << "[失败] R157 写入 0x03（擦除并烧写）失败";
+        WriteReg(REG_NVM_UNLK,0x00);
+        return false;
+    }
+
+    Report << "[通过] 已发出擦除并烧写命令（R164=0xEA，R157=0x03），等待约 230 ms";
+
+    //步骤3：轮询 R157[2] NVMBUSY，清零表示完成，最长等 2 秒
+    bool bDone = false;
+
+    for(int n=0;n<100;n++)
+    {
+        Sleep(20);
+
+        uint8_t nStat = 0;
+
+        if(ReadReg(REG_NVM_CTRL,nStat) && (nStat & 0x04)==0)
+        {
+            bDone = true;
+            break;
+        }
+    }
+
+    //步骤4：无论是否完成都重新上锁，防止误写
+    bool bLock = WriteReg(REG_NVM_UNLK,0x00);
+
+    if(!bDone)
+    {
+        Report << "[失败] 等待 NVMBUSY 清零超时（2 秒），EEPROM 烧写结果未知";
+        return false;
+    }
+
+    Report << "[通过] NVMBUSY 已清零，EEPROM 烧写完成";
+
+    if(bLock)
+        Report << "[通过] R164 已写 0x00，EEPROM 重新上锁";
+    else
+        Report << "[警告] R164 写 0x00 上锁失败，EEPROM 可能仍处于解锁状态";
+
+    return bLock;
 }

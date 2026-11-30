@@ -13,13 +13,13 @@ EQ            = =
 
 CC            = cl
 CXX           = cl
-DEFINES       = -DUNICODE -D_UNICODE -DWIN32 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -DNDEBUG -DQT_DEPRECATED_WARNINGS -DQT_QML_DEBUG -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB
+DEFINES       = -DUNICODE -D_UNICODE -DWIN32 -D_ENABLE_EXTENDED_ALIGNED_STORAGE -DNDEBUG -DAPP_VERSION=\"1.0.0\" -DQT_DEPRECATED_WARNINGS -DQT_QML_DEBUG -DQT_NO_DEBUG -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_CORE_LIB
 CFLAGS        = -nologo -Zc:wchar_t -FS -Zc:strictStrings -O2 -MD -W3 -w44456 -w44457 -w44458 $(DEFINES)
 CXXFLAGS      = -nologo -Zc:wchar_t -FS -Zc:rvalueCast -Zc:inline -Zc:strictStrings -Zc:throwingNew -Zc:referenceBinding -Zc:__cplusplus -O2 -MD -W3 -w34100 -w34189 -w44996 -w44456 -w44457 -w44458 -wd4577 -wd4467 -EHsc $(DEFINES)
 INCPATH       = -I. -I..\I2C -IC:\Qt\Qt5.14.1\5.14.1\msvc2017\include -IC:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets -IC:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtGui -IC:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtANGLE -IC:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtCore -Irelease -I. -I/include -IC:\Qt\Qt5.14.1\5.14.1\msvc2017\mkspecs\win32-msvc 
 LINKER        = link
-LFLAGS        = /NOLOGO /DYNAMICBASE /NXCOMPAT /OPT:REF /INCREMENTAL:NO /SUBSYSTEM:WINDOWS "/MANIFESTDEPENDENCY:type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' publicKeyToken='6595b64144ccf1df' language='*' processorArchitecture='*'"
-LIBS          = /LIBPATH:G:\C++\CLOCK-master\software\desktop\CLOCK\bin G:\C++\CLOCK-master\software\desktop\CLOCK\bin\I2C.lib C:\Qt\Qt5.14.1\5.14.1\msvc2017\lib\Qt5Widgets.lib C:\Qt\Qt5.14.1\5.14.1\msvc2017\lib\Qt5Gui.lib C:\Qt\Qt5.14.1\5.14.1\msvc2017\lib\Qt5Core.lib  C:\Qt\Qt5.14.1\5.14.1\msvc2017\lib\qtmain.lib /LIBPATH:C:\opensslx86\lib /LIBPATH:C:\Utils\my_sql\mysql-5.7.25-win32\lib /LIBPATH:C:\Utils\postgresqlx86\pgsql\lib shell32.lib 
+LFLAGS        = /NOLOGO /DYNAMICBASE /NXCOMPAT /OPT:REF /INCREMENTAL:NO /SUBSYSTEM:WINDOWS "/MANIFESTDEPENDENCY:type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' publicKeyToken='6595b64144ccf1df' language='*' processorArchitecture='*'" /VERSION:1.0
+LIBS          = /LIBPATH:G:\C++\CLOCK-master\software\desktop\CLOCK\bin G:\C++\CLOCK-master\software\desktop\CLOCK\bin\I2C.lib C:\Qt\Qt5.14.1\5.14.1\msvc2017\lib\Qt5Widgets.lib C:\Qt\Qt5.14.1\5.14.1\msvc2017\lib\Qt5Gui.lib C:\Qt\Qt5.14.1\5.14.1\msvc2017\lib\Qt5Core.lib release\CLOCK_resource.res  C:\Qt\Qt5.14.1\5.14.1\msvc2017\lib\qtmain.lib /LIBPATH:C:\opensslx86\lib /LIBPATH:C:\Utils\my_sql\mysql-5.7.25-win32\lib /LIBPATH:C:\Utils\postgresqlx86\pgsql\lib shell32.lib 
 QMAKE         = C:\Qt\Qt5.14.1\5.14.1\msvc2017\bin\qmake.exe
 DEL_FILE      = del
 CHK_DIR_EXISTS= if not exist
@@ -40,7 +40,7 @@ IDC           = idc
 IDL           = midl
 ZIP           = zip -r -9
 DEF_FILE      = 
-RES_FILE      = 
+RES_FILE      = release\CLOCK_resource.res
 SED           = $(QMAKE) -install sed
 MOVE          = move
 
@@ -112,11 +112,14 @@ DESTDIR_TARGET = ..\..\bin\CLOCK.exe
 first: all
 all: Makefile.Release  ..\..\bin\CLOCK.exe
 
-..\..\bin\CLOCK.exe: C:\Qt\Qt5.14.1\5.14.1\msvc2017\lib\Qt5Widgets.lib C:\Qt\Qt5.14.1\5.14.1\msvc2017\lib\Qt5Gui.lib C:\Qt\Qt5.14.1\5.14.1\msvc2017\lib\Qt5Core.lib C:\Qt\Qt5.14.1\5.14.1\msvc2017\lib\qtmain.lib ui_mainwindow.h $(OBJECTS) 
+..\..\bin\CLOCK.exe: C:\Qt\Qt5.14.1\5.14.1\msvc2017\lib\Qt5Widgets.lib C:\Qt\Qt5.14.1\5.14.1\msvc2017\lib\Qt5Gui.lib C:\Qt\Qt5.14.1\5.14.1\msvc2017\lib\Qt5Core.lib C:\Qt\Qt5.14.1\5.14.1\msvc2017\lib\qtmain.lib ui_mainwindow.h $(OBJECTS) release\CLOCK_resource.res
 	$(LINKER) $(LFLAGS) /MANIFEST:embed /OUT:$(DESTDIR_TARGET) @<<
 release\main.obj release\mainwindow.obj release\moc_mainwindow.obj
 $(LIBS)
 <<
+
+release\CLOCK_resource.res: CLOCK_resource.rc
+	rc /NOLOGO $(DEFINES) -fo release\CLOCK_resource.res CLOCK_resource.rc
 
 qmake: FORCE
 	@$(QMAKE) -o Makefile.Release CLOCK.pro -spec win32-msvc "CONFIG+=debug" "CONFIG+=qml_debug"
@@ -128,6 +131,7 @@ dist:
 
 clean: compiler_clean 
 	-$(DEL_FILE) release\main.obj release\mainwindow.obj release\moc_mainwindow.obj
+	-$(DEL_FILE) release\CLOCK_resource.res
 
 distclean: clean 
 	-$(DEL_FILE) $(DESTDIR_TARGET)
@@ -625,6 +629,22 @@ release\mainwindow.obj: mainwindow.cpp mainwindow.h \
 		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtCore\qlibrary.h \
 		..\I2C\jtool.h \
 		ui_mainwindow.h \
+		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtCore\QVariant \
+		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets\QApplication \
+		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets\qapplication.h \
+		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtCore\qcoreapplication.h \
+		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtCore\qeventloop.h \
+		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets\qdesktopwidget.h \
+		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtGui\qguiapplication.h \
+		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtGui\qinputmethod.h \
+		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets\QMenuBar \
+		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets\qmenubar.h \
+		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets\qmenu.h \
+		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets\qaction.h \
+		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets\qactiongroup.h \
+		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets\QStatusBar \
+		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets\qstatusbar.h \
+		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets\QWidget \
 		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets\QVBoxLayout \
 		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets\qboxlayout.h \
 		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets\qlayout.h \
@@ -643,13 +663,7 @@ release\mainwindow.obj: mainwindow.cpp mainwindow.h \
 		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets\QMessageBox \
 		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets\qmessagebox.h \
 		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets\qdialog.h \
-		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets\QApplication \
-		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets\qapplication.h \
-		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtCore\qcoreapplication.h \
-		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtCore\qeventloop.h \
-		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets\qdesktopwidget.h \
-		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtGui\qguiapplication.h \
-		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtGui\qinputmethod.h
+		C:\Qt\Qt5.14.1\5.14.1\msvc2017\include\QtWidgets\QAction
 
 release\moc_mainwindow.obj: release\moc_mainwindow.cpp 
 

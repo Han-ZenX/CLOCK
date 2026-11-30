@@ -31,6 +31,7 @@ private slots:
     void OnCheckChip();
     void OnProgramEeprom();
     void OnReadStatus();
+    void OnAbout();
 
 private:
     void InitUI();

@@ -12,6 +12,8 @@
 #include <QUrl>
 #include <QMessageBox>
 #include <QApplication>
+#include <QMenuBar>
+#include <QAction>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -106,7 +108,17 @@ void MainWindow::InitUI()
     connect(m_pBtnEeprom,SIGNAL(clicked()),this,SLOT(OnProgramEeprom()));
     connect(m_pBtnStatus,SIGNAL(clicked()),this,SLOT(OnReadStatus()));
 
+    //关于
+    QAction *pActAbout = menuBar()->addAction("关于");
+    connect(pActAbout,SIGNAL(triggered()),this,SLOT(OnAbout()));
+
     SetConnectedState(false);
+}
+
+void MainWindow::OnAbout()
+{
+    QMessageBox::about(this,"关于",
+                       QString("LMK5B12204 配置烧录工具\n\n版本号: V%1").arg(APP_VERSION));
 }
 
 void MainWindow::Log(const QString &strText)

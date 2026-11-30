@@ -27309,11 +27309,63 @@
 			(justify left bottom)
 		)
 	)
+	(gr_text "5V"
+		(locked yes)
+		(at 124.64 71.09 0)
+		(layer "F.SilkS" knockout)
+		(uuid "8ecdd40a-e01a-43be-ae8a-305b1d37f5d7")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.2)
+				(bold yes)
+			)
+		)
+	)
+	(gr_text "0"
+		(locked yes)
+		(at 126.85 117.26 0)
+		(layer "F.SilkS" knockout)
+		(uuid "b7175fef-7384-4a90-a3d9-326cb7bb915b")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.2)
+				(bold yes)
+			)
+		)
+	)
+	(gr_text "1"
+		(locked yes)
+		(at 126.85 119.65 0)
+		(layer "F.SilkS" knockout)
+		(uuid "173603f6-a9d9-424d-9822-2c4a65434de9")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.2)
+				(bold yes)
+			)
+		)
+	)
 	(gr_text "0"
 		(locked yes)
 		(at 129.8 125.24 0)
 		(layer "F.SilkS" knockout)
 		(uuid "00d079f2-53cb-4541-81b3-d15717f6f2d7")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.2)
+				(bold yes)
+			)
+		)
+	)
+	(gr_text "3V3"
+		(locked yes)
+		(at 131.96 61.51 0)
+		(layer "F.SilkS" knockout)
+		(uuid "00b4a1d2-8f28-42c2-8018-e8689397b813")
 		(effects
 			(font
 				(size 0.8 0.8)

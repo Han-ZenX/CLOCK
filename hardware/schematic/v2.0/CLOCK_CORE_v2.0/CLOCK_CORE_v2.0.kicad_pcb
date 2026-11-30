@@ -27491,6 +27491,20 @@
 			(justify left bottom)
 		)
 	)
+	(gr_text "V2.0"
+		(locked yes)
+		(at 122.45 119.77 0)
+		(layer "B.SilkS")
+		(uuid "b96a7215-bb0f-4982-a39d-adb391d3f0da")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.3)
+				(bold yes)
+			)
+			(justify left bottom mirror)
+		)
+	)
 	(point
 		(at 111.35 58.6)
 		(size 1)

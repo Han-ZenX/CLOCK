@@ -348,31 +348,42 @@ bool I2C::CheckChip(QStringList &Report)
 
     bool bAllOk = true;
 
-    //项目1：读 R3~R7 比对器件 ID（版本号与型号 ID，只读），期望值取自当前板子的实测读数
-    static const uint8_t ExpectId[5] = {0x42,0x11,0x20,0x11,0x11};
+    //项目1：读 R0~R7。R0/R1 厂商 ID(VNDRID=0x100B)、R2 产品 ID(PRODID=0x35) 对所有 LMK5B12204 相同，严格比对；
+    //R3 为掩膜版本号，不同批次可能不同，只显示；R4~R7 为出厂烧录的 32 位序列号(PRTID)，每颗芯片都不同，只显示
+    uint8_t Id[8] = {0};
 
-    for(int n=0;n<5;n++)
+    for(int n=0;n<8;n++)
     {
-        uint8_t nRead = 0;
-
-        if(!ReadReg((uint16_t)(3+n),nRead))
+        if(!ReadReg((uint16_t)n,Id[n]))
         {
-            Report << QString("[失败] R%1 读取失败，总线无应答，请检查连线、从机地址与上拉").arg(3+n);
+            Report << QString("[失败] R%1 读取失败，总线无应答，请检查连线、从机地址与上拉").arg(n);
             return false;
         }
+    }
 
-        if(nRead==ExpectId[n])
+    static const uint8_t ExpectId[3] = {0x10,0x0B,0x35};
+    static const char *IdName[3] = {"厂商ID高字节","厂商ID低字节","产品ID"};
+
+    for(int n=0;n<3;n++)
+    {
+        if(Id[n]==ExpectId[n])
         {
-            Report << QString("[通过] R%1 = 0x%2").arg(3+n).arg(nRead,2,16,QChar('0')).toUpper();
+            Report << QString("[通过] R%1 %2 = 0x%3").arg(n).arg(QString::fromUtf8(IdName[n]))
+                      .arg(Id[n],2,16,QChar('0')).toUpper();
         }
         else
         {
-            Report << QString("[失败] R%1 期望 0x%2 实际 0x%3").arg(3+n)
+            Report << QString("[失败] R%1 %2 期望 0x%3 实际 0x%4").arg(n).arg(QString::fromUtf8(IdName[n]))
                       .arg(ExpectId[n],2,16,QChar('0')).toUpper()
-                      .arg(nRead,2,16,QChar('0')).toUpper();
+                      .arg(Id[n],2,16,QChar('0')).toUpper();
             bAllOk = false;
         }
     }
+
+    Report << QString("[信息] R3 版本号 = 0x%1").arg(Id[3],2,16,QChar('0')).toUpper();
+
+    uint32_t nSerial = ((uint32_t)Id[4]<<24) | ((uint32_t)Id[5]<<16) | ((uint32_t)Id[6]<<8) | Id[7];
+    Report << QString("[信息] R4~R7 芯片序列号 = 0x%1").arg(nSerial,8,16,QChar('0')).toUpper();
 
     //项目2：可写寄存器读写测试。R81 是 BAW 锁定检测门限，只影响锁定状态判定，不直接影响输出。
     //先保存原值，依次写入 0x55、0xAA 并回读，结束后必须恢复原值

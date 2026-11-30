@@ -80,7 +80,7 @@ public:
     //随后 R12[7] 先写1再写0做软复位，最后回读比对。回读不一致的寄存器记入 MismatchList
     bool ProgramConfig(const QVector<stRegItem> &VecReg,int &nWritten,QStringList &MismatchList,QString &strErr);
 
-    //芯片完好检测：1) 读 R3~R7 比对器件 ID；2) 对可写寄存器 R81 写入 0x55、0xAA 并回读，最后恢复原值。
+    //芯片完好检测：1) 读 R0~R2 比对厂商/产品 ID，显示 R3 版本号与 R4~R7 序列号；2) 对可写寄存器 R81 写入 0x55、0xAA 并回读，最后恢复原值。
     //Report 逐项返回检测结果，全部通过返回 true
     bool CheckChip(QStringList &Report);
 

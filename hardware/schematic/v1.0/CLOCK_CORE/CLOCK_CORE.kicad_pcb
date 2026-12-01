@@ -1713,7 +1713,7 @@
 			(at 0 0 90)
 			(size 5.15 5.15)
 			(property pad_prop_heatsink)
-			(layers "B.Cu")
+			(layers "B.Cu" "B.Mask")
 			(net "GND")
 			(pinfunction "EPAD_49")
 			(pintype "input")

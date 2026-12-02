@@ -2649,6 +2649,7 @@
 		)
 	)
 	(footprint "CLOCK_CORE:C_0402_1005Metric"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "0fe97023-2ba1-4c75-814a-f709f85f4ecb")
 		(at 145.009998 112.4275 180)
@@ -3146,7 +3147,7 @@
 			(at -2.88 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "bd471d75-249a-4d98-b30f-f7654964ec7b")
+			(uuid "6308cb78-72cb-4682-9567-be888d120d43")
 			(effects
 				(font
 					(size 0.5 0.5)
@@ -3158,7 +3159,7 @@
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "af98f9b0-468a-4038-bf46-ef8a9237b5bb")
+			(uuid "82f0206b-1b6f-49b6-9bea-939c8a638429")
 			(effects
 				(font
 					(size 1 1)
@@ -3170,7 +3171,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "55e310a9-5ccf-409e-8d03-8aacba8998c2")
+			(uuid "18729e2f-3f5c-4fbe-b743-293562365c89")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3181,7 +3182,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "1eb55451-fa83-4558-8300-0364b5fe5b93")
+			(uuid "1e3fc6cc-e9a8-40e3-b8c1-86141117cf18")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5303,7 +5304,7 @@
 			(at 0 -1.17 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "bfae2d4f-3f2c-4134-abf8-28db46ac26fd")
+			(uuid "e5b32042-979f-480f-a193-7f643672ed12")
 			(effects
 				(font
 					(size 1 1)
@@ -5315,7 +5316,7 @@
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "3f9b0656-87fa-4a57-b561-da630a50b8c5")
+			(uuid "f0b6efb3-8140-430d-832f-cac708183822")
 			(effects
 				(font
 					(size 1 1)
@@ -5327,7 +5328,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "04f26501-7e45-46b7-b755-6d32ba9d048d")
+			(uuid "78d86461-b5fe-4a25-9ac4-b37249598ad4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5338,7 +5339,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "69815331-c378-43d0-b45f-d170564a30aa")
+			(uuid "b6f68aad-182e-4742-ad14-7a706c5c6404")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6267,7 +6268,7 @@
 			(at -2.79 0 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "05c54498-fec9-4696-8876-819587783164")
+			(uuid "fef2dd2b-deec-4f67-b459-1aedd32a38f9")
 			(effects
 				(font
 					(size 0.5 0.5)
@@ -6279,7 +6280,7 @@
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "9422864c-9b8a-4232-b6f9-5eddbc578876")
+			(uuid "2ab4153f-56d7-4bde-b368-803eb7a4f953")
 			(effects
 				(font
 					(size 1 1)
@@ -6291,7 +6292,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "cf01a2ad-9021-473a-a0f7-e3845f7adc6a")
+			(uuid "30c03fb3-e91a-42a1-9d47-f08b74faecea")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6302,7 +6303,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "4fd26330-8d45-4737-a270-9ebf0b8ab9f5")
+			(uuid "b1698043-23fb-44a5-9500-37e55bb09740")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6875,6 +6876,7 @@
 		)
 	)
 	(footprint "CLOCK_CORE:C_0402_1005Metric"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "345f557b-19ea-4ffe-8b3e-22769060a0a8")
 		(at 143.04 109.55 90)
@@ -9910,6 +9912,7 @@
 		)
 	)
 	(footprint "CLOCK_CORE:C_0402_1005Metric"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "4c89f3df-45c7-4d5b-bbc2-d4d809d891f2")
 		(at 141.392501 115.3125 180)
@@ -11810,6 +11813,7 @@
 		)
 	)
 	(footprint "CLOCK_CORE:C_0402_1005Metric"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "6a85a331-51b4-4605-80bb-ab34992bc1c3")
 		(at 145.639998 115.3075)
@@ -11982,7 +11986,7 @@
 			(at 0 -1.17 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "7f7cd336-84fc-449f-9dc0-817c3b60811b")
+			(uuid "203c4cf8-c129-4957-8d6f-e00e6a9c9bbd")
 			(effects
 				(font
 					(size 1 1)
@@ -11994,7 +11998,7 @@
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "5c623b35-a7bc-4959-9002-87018046064c")
+			(uuid "fb72ba4d-a5cb-44fa-9d11-b67a1f543509")
 			(effects
 				(font
 					(size 1 1)
@@ -12006,7 +12010,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "891c1cbe-1c8a-4f10-ab1d-d3cec535bc00")
+			(uuid "98f57b10-895e-4ee5-9a7e-b0408e7da4bc")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12017,7 +12021,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "df745ab3-e7df-4c8a-b81d-8219ed93b319")
+			(uuid "f63b9949-f619-4856-81d8-83af836ce731")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12585,6 +12589,7 @@
 		)
 	)
 	(footprint "CLOCK_CORE:L_0603_1608Metric"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "738a4b09-b92a-4be5-9ef8-f628c31de21f")
 		(at 141.675 113.8625)
@@ -19299,6 +19304,7 @@
 		)
 	)
 	(footprint "CLOCK_CORE:L_0603_1608Metric"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "c63df684-4fa1-4bc0-9902-f7ccc9021234")
 		(at 145.32 113.83 180)
